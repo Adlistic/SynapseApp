@@ -15,13 +15,13 @@ const HV_PRICING = "https://hypervoice.app/#pricing";
 const PRICE = "$19.99";
 const FULL = { state: "full", days_left: null };
 
-// This person had HyperVoice Code while it was free (before 0.3.6), and keeps
-// it: the last version the app saw is older than 0.3.6 (or, from builds that
+// This person had HyperVoice Code while it was free (before 0.3.7), and keeps
+// it: the last version the app saw is older than 0.3.7 (or, from builds that
 // predate that key, they finished the welcome tour). The Rust side records
 // them as "legacy" once, on the first run of a paid version; after that the
-// version key says 0.3.6+, so clearing the trial record doesn't make anyone
+// version key says 0.3.7+, so clearing the trial record doesn't make anyone
 // legacy.
-const PAID_SINCE = [0, 3, 6];
+const PAID_SINCE = [0, 3, 7];
 const olderThanPaid = (v) => {
   const p = String(v).split(".").map((n) => parseInt(n, 10) || 0);
   for (let i = 0; i < 3; i++) if ((p[i] || 0) !== PAID_SINCE[i]) return (p[i] || 0) < PAID_SINCE[i];

@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.6] — 2026-12-02
+## [0.3.7] — 2026-12-02
 
 **HyperVoice Code is now paid: try it free for 7 days, then buy it once for $19.99.** It stays free for anyone with an active HyperVoice subscription (Pro or Lifetime), and for everyone who already used it before this version. It is no longer offered as a free download on GitHub; get it from the Microsoft Store.
 

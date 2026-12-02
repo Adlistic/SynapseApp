@@ -1,6 +1,6 @@
 [package]
 name = "hypervoice-code"
-version = "0.3.5"
+version = "0.3.6"
 edition = "2021"
 description = "HyperVoice Code — a workspace for Claude Code and Codex"
 authors = ["Chris Cousens"]
@@ -30,6 +30,8 @@ arboard = "3"
 keyring = { version = "3", features = ["windows-native"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
 uuid = { version = "1", features = ["v4"] }
+# Short confirmation code for HyperVoice account linking (hv_auth.rs link_code).
+sha2 = "0.10"
 # synapse-core is vendored into this repo (../synapse-core) so the app is
 # self-contained — no build-time dependency on the private Adlistic/Synapse repo.
 synapse-core = { path = "../synapse-core" }
@@ -41,6 +43,10 @@ tokio = { version = "1", features = ["time"] }
 # Reads Codex CLI session files, which Codex compresses (zstd) once a session
 # is closed. Pure Rust: no C toolchain needed.
 ruzstd = "0.8"
+
+# Microsoft Store licence (paid app with a free trial): store_license.rs.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Services_Store", "Foundation", "Win32_Foundation", "Win32_UI_Shell", "Win32_System_WinRT"] }
 
 [profile.release]
 opt-level = "s"

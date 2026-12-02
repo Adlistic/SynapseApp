@@ -1225,3 +1225,35 @@ body.sorting, body.sorting * { cursor: grabbing !important; user-select: none !i
 /* Settings opens on top of whatever window it was opened from (the New
    session screen sits at 60, Mission Control at 70). */
 .modal-backdrop.sm-backdrop { z-index: 80; }
+
+/* ── Store licence: trial chip + "trial ended" screen (license.jsx) ── */
+.usage-chip.trial-chip { cursor: pointer; font: inherit; font-size: var(--fs-xs); color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.usage-chip.trial-chip:hover { background: color-mix(in srgb, var(--accent) 14%, var(--panel-2)); }
+.usage-chip.trial-chip.warn { border-color: #f97316; }
+.usage-chip.trial-chip:disabled { opacity: 0.7; cursor: default; }
+.trial-buy { color: var(--accent); font-weight: 700; }
+.trial-ended { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--text); z-index: 1000; overflow: auto; }
+.trial-card { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.trial-card .logo { font-weight: 700; }
+.trial-card h1 { margin: 6px 0 0; font-size: 22px; line-height: 1.25; }
+.trial-card p { margin: 0; line-height: 1.5; }
+.trial-sub { color: var(--muted); font-size: var(--fs-sm); }
+.trial-primary { margin-top: 8px; padding: 11px 16px; border: none; border-radius: 10px; background: var(--accent); color: #04121f; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.trial-primary:hover { filter: brightness(1.08); }
+.trial-primary:disabled { opacity: 0.7; cursor: default; }
+.trial-err { color: #f97316; font-size: var(--fs-sm); }
+.trial-card .link-btn { background: none; border: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.trial-card .link-btn:disabled { opacity: 0.6; cursor: default; }
+.trial-recheck { align-self: center; font-size: var(--fs-sm); }
+.trial-left-short { display: none; }
+@media (max-width: 900px) { .trial-left { display: none; } .trial-left-short { display: inline; } }
+
+.trial-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.trial-hv { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.trial-hv-title { font-weight: 700; }
+.trial-secondary { align-self: flex-start; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.trial-secondary:hover { border-color: var(--accent); }
+.modal-backdrop > .trial-card { max-height: calc(100vh - 32px); overflow: auto; }
+.trial-code { display: inline-block; align-self: flex-start; margin: 6px 0; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--text); font-family: var(--font-mono, ui-monospace, monospace); font-size: 20px; font-weight: 700; letter-spacing: 0.12em; }
+div.trial-sub { display: flex; flex-direction: column; gap: 4px; }
+div.trial-sub p { margin: 0; }

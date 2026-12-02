@@ -493,10 +493,13 @@
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @container reader (max-width: 340px) {
-  .reader-head { gap: 6px; }
+  .reader-head { gap: 4px; }
   .detail-switch button { padding: 0 5px; font-size: var(--fs-xs); }
   .reader-head .spacer { display: none; }
+  .reader-head { padding: 0 8px; }
 }
+/* The fold button is also in the ⋯ menu, so it gives way first in a narrow pane. */
+@container reader (max-width: 360px) { .fold-btn { display: none; } }
 
 /* ── reading colours: colour-coded emphasis in replies ─────────────────────
    On by default; Settings → Reader can turn it off (data-accents="off").

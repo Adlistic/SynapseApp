@@ -73,10 +73,25 @@ export async function invoke(cmd, args = {}) {
   if (params.get("slow") && /^(list_claude_sessions|list_codex_sessions|search_sessions)$/.test(cmd)) await new Promise((r) => setTimeout(r, +params.get("slow")));
   switch (cmd) {
     case "get_install_source": return params.get("store") ? "store" : "direct";
+    // ?license=trial[&days=N] or ?license=expired previews the Store licence UI.
+    case "get_license": {
+      const st = params.get("license") || "full";
+      return { state: st, days_left: st === "trial" ? Number(params.get("days") || 5) : st === "expired" ? 0 : null, price: null };
+    }
+    case "get_store_price": return params.get("license") ? "$19.99" : null;
+    case "buy_app": return Promise.reject("Couldn't reach the Microsoft Store. Check your connection and try again.");
     case "hypervoice_installed": return params.get("hv") === "1";
-    case "get_entitlement":
-      return { linked: true, http_status: 200, parsed: true, suite_access: true, plan: "pro", status: "active" };
-    case "auth_is_linked": return true;
+    // Licence previews: ?license=… starts unlinked; ?hvacct=none makes the
+    // account you sign in with have no subscription (default: Pro).
+    case "get_entitlement": {
+      if (params.get("license") && !globalThis.__hvLinked) return { linked: false };
+      const pro = params.get("hvacct") !== "none";
+      return { linked: true, http_status: 200, parsed: true, suite_access: pro, plan: pro ? "pro" : null, status: pro ? "active" : "inactive", email: "sam@example.com" };
+    }
+    case "hv_link_start": globalThis.__hvPolls = 0; return "H425-4S63";
+    case "hv_link_cancel": return null;
+    case "hv_link_poll": if (++globalThis.__hvPolls < 2) return "pending"; globalThis.__hvLinked = true; return "linked";
+    case "auth_is_linked": return !params.get("license") || !!globalThis.__hvLinked;
     case "start_session":
     case "resume_session":
       return { sessionId: SESSION, root: CWD, cwd: CWD, command: (args.opts?.agent || args.agent || AGENT) === "codex" ? "codex" : "claude", branch: null, agent: args.opts?.agent || args.agent || AGENT };

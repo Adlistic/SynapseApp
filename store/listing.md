@@ -4,7 +4,7 @@
 HyperVoice Code
 
 ## Short description (≤ 1000, shown above the fold)
-A workspace for Claude Code and Codex. Run the real terminal on the left and read the conversation on the right: your prompts, the agent's replies, every step and every file it changed. Free.
+A workspace for Claude Code and Codex. Run the real terminal on the left and read the conversation on the right: your prompts, the agent's replies, every step and every file it changed. Try it free for 7 days, then buy it once: no subscription.
 
 ## Description
 HyperVoice Code puts Claude Code and OpenAI's Codex in a proper desktop window. Pick either one for each session.
@@ -20,13 +20,15 @@ The left side is the real Claude Code or Codex terminal, exactly as you know it.
 
 Talk instead of typing: pair it with HyperVoice, the dictation hotkey, and say your prompts into the terminal.
 
+Try it free for 7 days. After that it's a single purchase with every update included; there's no subscription.
+
 Requires Claude Code (Anthropic's command-line tool) or Codex (OpenAI's command-line tool) installed and signed in. HyperVoice Code is an independent app and is not made by or affiliated with Anthropic or OpenAI.
 
 ## Search terms
 Claude Code, Codex, AI coding, terminal, coding assistant, developer tools, dictation
 
 ## What's new
-First Store release.
+Try it free for 7 days, then buy it once; it's free with an active HyperVoice subscription. New: a button at the top of the conversation folds every prompt except the last one and takes you to the start of the last answer.
 
 ## Category
 Developer tools

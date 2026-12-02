@@ -30,6 +30,7 @@ const P = {
   stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
   pin: <><path d="M12 17v5" /><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z" /></>,
   send: <><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4z" /></>,
+  fold: <><path d="M7 3l5 5 5-5" /><path d="M7 21l5-5 5 5" /><path d="M4 12h16" /></>,
   list: <><path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" /></>,
 };
 

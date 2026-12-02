@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { initUpdater } from "./updater.js";
+import { useLicense, TrialEnded } from "./license.jsx";
 
 // Synapse is a HyperVoice Suite app: it gates on the user's HyperVoice account
 // having suite access (Pro / Lifetime). This wraps the whole app — children only
@@ -19,7 +20,7 @@ import { initUpdater } from "./updater.js";
 
 const ENT_CACHE_KEY = "synapse.ent.v1";
 const GRACE_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
-const PRICING_URL = "https://hypervoice.app/pricing";
+const PRICING_URL = "https://hypervoice.app/#pricing";
 
 function readCache() {
   try {
@@ -38,9 +39,10 @@ function writeCache(ent) {
   }
 }
 
-// HyperVoice Code is FREE for everyone (2026-11-16 decision): no sign-in wall.
-// The gate below is kept so Pro-only extras can be gated later; while this is
-// true it only starts the updater and renders the app.
+// No HyperVoice sign-in wall (2026-11-16 decision). Since Dec 2026 the app is
+// sold on the Microsoft Store ($19.99 once, with a free trial); that licence is
+// checked in FreeShell below (license.jsx). The sign-in gate is kept so
+// HyperVoice-account extras can be gated later.
 const FREE_FOR_ALL = true;
 
 export default function AuthGate({ children }) {
@@ -56,6 +58,19 @@ function FreeShell({ children }) {
       initUpdater();
     }
   }, []);
+  // Store build only: a free trial that has run out shows the buy screen.
+  // Decided once per launch: the app waits for the first licence read (it's
+  // local and quick; 3 s at most), and a trial that ends while the app is open
+  // never closes your running sessions. Buying from the screen lets you in.
+  const lic = useLicense();
+  const [timedOut, setTimedOut] = useState(false);
+  const decided = useRef(null); // "app" | "wall"
+  useEffect(() => { const t = setTimeout(() => setTimedOut(true), 3000); return () => clearTimeout(t); }, []);
+  if (decided.current !== "app") {
+    if (lic === null && !timedOut) return null;
+    if (lic?.state === "expired") { decided.current = "wall"; return <TrialEnded />; }
+    decided.current = "app";
+  }
   return children;
 }
 

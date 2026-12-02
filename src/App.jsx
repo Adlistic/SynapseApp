@@ -26,6 +26,7 @@ import PermModePicker from "./PermModePicker.jsx";
 import { useSortDrag, moveTo } from "./sortable.js";
 import { groupTurns, backgroundTasks } from "./reader/analyze.js";
 import Icon from "./reader/icons.jsx";
+import { TrialChip } from "./license.jsx";
 import "./reader/reader.css";
 import {
   TOOL_CATS,
@@ -1438,6 +1439,15 @@ export default function App() {
   const openByDefault = (id) => id === latestId || id === askedId;
   const overrides = (activeTab && expandById[activeTab.id]) || {};
 
+  // Toolbar button: fold every turn except the last one you asked (and any
+  // background reply after it), then bring the top of the very last turn
+  // (the latest answer) into view so you read it from its start.
+  const collapseAllButLast = () => {
+    if (!activeTab) return;
+    setExpandById((s) => ({ ...s, [activeTab.id]: Object.fromEntries(turns.map((t) => [t.id, openByDefault(t.id)])) }));
+    if (latestId) jumpToTurn(latestId);
+  };
+
   // Auto-collapse-on-send: when a brand-new turn appears in the tab you're
   // looking at — i.e. you just sent a message — drop every manual expand/collapse
   // override for that tab so the feed snaps back to "only the latest turn open".
@@ -1884,6 +1894,7 @@ export default function App() {
             </button>
           )}
           <span className="topbar-spacer" />
+          <TrialChip />
           <UpdateChip />
           {tabPos === "top" && <HvPromoChip />}
           <button className="filters-btn hk-btn" onClick={() => setHotkeysOpen(true)} title="Keyboard shortcuts (Ctrl+Shift+D)">⌨</button>
@@ -1927,6 +1938,14 @@ export default function App() {
                 </div>
                 {searching && <span className="search-meta">{visibleTurns.length} of {turns.length}</span>}
                 <span className="spacer" />
+                {turns.length > 1 && (
+                  <button
+                    className="icon-btn fold-btn"
+                    onClick={collapseAllButLast}
+                    title="Collapse every prompt except the last one"
+                    aria-label="Collapse all but the last prompt"
+                  ><Icon name="fold" size={14} /></button>
+                )}
                 <div className="reader-menu outline-anchor">
                   <button
                     ref={outlineBtnRef}
@@ -1969,6 +1988,7 @@ export default function App() {
                       >
                         <button role="menuitem" onClick={() => setExpandById((s) => ({ ...s, [activeTab.id]: Object.fromEntries(visibleTurns.map((t) => [t.id, true])) }))}>Expand all turns</button>
                         <button role="menuitem" onClick={() => setExpandById((s) => ({ ...s, [activeTab.id]: Object.fromEntries(visibleTurns.map((t) => [t.id, false])) }))}>Collapse all turns</button>
+                        <button role="menuitem" onClick={collapseAllButLast}>Collapse all but the last</button>
                         <button role="menuitem" onClick={() => exportConversation("md")}>Export as Markdown <span className="hint">Ctrl+Shift+E</span></button>
                         <button role="menuitem" onClick={() => exportConversation("json")}>Export as JSON</button>
                       </div>

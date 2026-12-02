@@ -53,7 +53,12 @@ repo, so the app builds on a clean machine with no local checkout.
 npm run tauri:build    # local NSIS installer
 ```
 
-Releases are built, signed, and published by CI: push a `v*` tag and
+**Since 0.3.6 HyperVoice Code is sold only through the Microsoft Store**
+(`store/build-store.ps1` builds the package; see `store/listing.md`). Do not push
+`v*` tags: that would publish a free installer on GitHub again. The old GitHub
+releases are kept as drafts.
+
+Before 0.3.6, releases were built, signed, and published by CI: pushing a `v*` tag and
 [`.github/workflows/release.yml`](.github/workflows/release.yml) produces the
 signed `.exe` + `latest.json` updater manifest on the GitHub release. The app's
 updater polls `releases/latest/download/latest.json`.

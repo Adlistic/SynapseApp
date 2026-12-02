@@ -44,10 +44,6 @@ tokio = { version = "1", features = ["time"] }
 # is closed. Pure Rust: no C toolchain needed.
 ruzstd = "0.8"
 
-# Microsoft Store licence (paid app with a free trial): store_license.rs.
-[target.'cfg(windows)'.dependencies]
-windows = { version = "0.61", features = ["Services_Store", "Foundation", "Win32_Foundation", "Win32_UI_Shell", "Win32_System_WinRT"] }
-
 [profile.release]
 opt-level = "s"
 lto = true

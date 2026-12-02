@@ -194,6 +194,7 @@ pub async fn get_entitlement() -> Result<Value, String> {
         "suite_paid": body.get("suite_paid").cloned().unwrap_or(Value::Null),
         "lifetime": body.get("lifetime").cloned().unwrap_or(Value::Null),
         "token_app": body.get("token_app").cloned().unwrap_or(Value::Null),
+        "hvcode_owned": body.get("hvcode_owned").cloned().unwrap_or(Value::Null),
         "plan": body.get("plan").cloned().unwrap_or(Value::Null),
         "status": body.get("status").cloned().unwrap_or(Value::Null),
         "is_free_tier": body.get("is_free_tier").and_then(Value::as_bool).unwrap_or(true),
@@ -240,10 +241,13 @@ pub fn link_code(nonce: &str) -> String {
 
 /// Start linking: new nonce, open the HyperVoice sign-in page in the browser.
 /// Returns the code the page will show, for the app to display alongside.
+/// `buy`: after linking, the page goes on to the HyperVoice Code checkout, so
+/// the purchase lands on the account this PC is linked to.
 #[tauri::command]
-pub fn hv_link_start() -> Result<String, String> {
+pub fn hv_link_start(buy: Option<bool>) -> Result<String, String> {
     let nonce = uuid::Uuid::new_v4().simple().to_string(); // 32 hex chars
-    let url = format!("{HV_BASE}/auth/desktop?app={APP}&nonce={nonce}");
+    let then = if buy.unwrap_or(false) { "&then=buy" } else { "" };
+    let url = format!("{HV_BASE}/auth/desktop?app={APP}&nonce={nonce}{then}");
     let code = link_code(&nonce);
     *LINK_NONCE.lock() = Some(nonce);
     open_browser(&url)?;

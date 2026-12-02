@@ -12,7 +12,7 @@ mod hv_auth;
 mod packaging;
 mod sessions;
 mod statusline;
-mod store_license;
+mod trial;
 mod terminals;
 mod updater;
 
@@ -1418,9 +1418,7 @@ pub fn run() {
             open_external,
             hypervoice_installed,
             packaging::get_install_source,
-            store_license::get_license,
-            store_license::buy_app,
-            store_license::get_store_price,
+            trial::get_license,
             hv_auth::auth_begin_signin,
             hv_auth::auth_is_linked,
             hv_auth::auth_sign_out,

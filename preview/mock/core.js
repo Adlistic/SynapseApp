@@ -76,19 +76,19 @@ export async function invoke(cmd, args = {}) {
     // ?license=trial[&days=N] or ?license=expired previews the Store licence UI.
     case "get_license": {
       const st = params.get("license") || "full";
-      return { state: st, days_left: st === "trial" ? Number(params.get("days") || 5) : st === "expired" ? 0 : null, price: null };
+      return { state: st, days_left: st === "trial" ? Number(params.get("days") || 5) : st === "expired" ? 0 : null, legacy: false };
     }
-    case "get_store_price": return params.get("license") ? "$19.99" : null;
-    case "buy_app": return Promise.reject("Couldn't reach the Microsoft Store. Check your connection and try again.");
     case "hypervoice_installed": return params.get("hv") === "1";
-    // Licence previews: ?license=… starts unlinked; ?hvacct=none makes the
-    // account you sign in with have no subscription (default: Pro).
+    // Licence previews: ?license=... starts unlinked; ?hvacct=none makes the
+    // account you sign in with have no plan (default: Pro). Buying (link with
+    // buy) makes the account own HyperVoice Code after a couple of checks.
     case "get_entitlement": {
       if (params.get("license") && !globalThis.__hvLinked) return { linked: false };
       const pro = params.get("hvacct") !== "none";
-      return { linked: true, http_status: 200, parsed: true, suite_access: pro, plan: pro ? "pro" : null, status: pro ? "active" : "inactive", email: "sam@example.com" };
+      const owned = globalThis.__hvBuying && ++globalThis.__hvBuyChecks > 2;
+      return { linked: true, http_status: 200, parsed: true, suite_access: pro, plan: pro ? "pro" : null, status: pro ? "active" : "inactive", hvcode_owned: !!owned, token_app: "synapse", email: "sam@example.com" };
     }
-    case "hv_link_start": globalThis.__hvPolls = 0; return "H425-4S63";
+    case "hv_link_start": globalThis.__hvPolls = 0; globalThis.__hvBuying = !!args.buy; globalThis.__hvBuyChecks = 0; return "H425-4S63";
     case "hv_link_cancel": return null;
     case "hv_link_poll": if (++globalThis.__hvPolls < 2) return "pending"; globalThis.__hvLinked = true; return "linked";
     case "auth_is_linked": return !params.get("license") || !!globalThis.__hvLinked;

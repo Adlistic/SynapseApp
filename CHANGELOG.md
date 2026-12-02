@@ -9,12 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.6] — 2026-12-02
 
-**HyperVoice Code is now a paid app in the Microsoft Store: $19.99 once, with a 7-day free trial.** It stays free for anyone with an active HyperVoice subscription, and for everyone who already got it from the Store. It is no longer offered as a free download on GitHub.
+**HyperVoice Code is now paid: try it free for 7 days, then buy it once for $19.99.** It stays free for anyone with an active HyperVoice subscription (Pro or Lifetime), and for everyone who already used it before this version. It is no longer offered as a free download on GitHub; get it from the Microsoft Store.
 
 ### Added
 - **Collapse all but the last.** A button at the top of the conversation (and an item in its ⋯ menu) folds every prompt except the last one and takes you to the start of the last answer.
-- **7-day free trial in the Store version.** A small chip in the top bar shows the days left with a Buy button that opens the Store's own purchase window. When the trial ends, a screen offers to buy it or to sign in with HyperVoice.
-- **Free with HyperVoice.** Sign in with your HyperVoice account from the trial chip or the trial-ended screen. The browser shows a code to check against the one in the app before it links this PC. An active HyperVoice subscription unlocks the app; it is rechecked from time to time and keeps working offline for up to 14 days.
+- **7-day free trial.** A small chip in the top bar shows the days left with a Buy button. When the trial ends, a screen offers to buy it or to sign in.
+- **Buying, and free with HyperVoice.** Buy opens hypervoice.app in your browser: sign in or create a HyperVoice account, check the code on the page matches the one in the app, then pay. The app unlocks by itself a few seconds after. On another PC, choose Sign in with HyperVoice with the same account. An active HyperVoice subscription unlocks it the same way. It's rechecked from time to time and keeps working offline for up to 14 days.
 
 ## [0.3.5] — 2026-11-27
 

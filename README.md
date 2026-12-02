@@ -53,8 +53,10 @@ repo, so the app builds on a clean machine with no local checkout.
 npm run tauri:build    # local NSIS installer
 ```
 
-**Since 0.3.6 HyperVoice Code is sold only through the Microsoft Store**
-(`store/build-store.ps1` builds the package; see `store/listing.md`). Do not push
+**Since 0.3.6 HyperVoice Code is distributed only through the Microsoft Store**
+(free listing; `store/build-store.ps1` builds the package; see `store/listing.md`).
+It has its own 7-day trial (`src-tauri/src/trial.rs`) and is bought once on
+hypervoice.app (Lemon Squeezy), or unlocked by a HyperVoice plan (`src/license.jsx`). Do not push
 `v*` tags: that would publish a free installer on GitHub again. The old GitHub
 releases are kept as drafts.
 
